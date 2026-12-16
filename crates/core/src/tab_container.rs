@@ -4571,12 +4571,11 @@ impl TabContainer {
             .tab_close_button_color
             .unwrap_or(theme.muted_foreground);
         let close_btn_hover_color = theme.secondary_hover;
-        // 标签状态配色：仅任务完成使用绿色，任务进行中（后台输出）使用蓝色，待审批使用橙黄色，普通提醒使用主题强调色
-        let activity_color = theme.info;
-        let failure_color = theme.danger;
-        let attention_approval_color = theme.warning;
-        let attention_completed_color = theme.success;
-        let attention_info_color = theme.accent;
+        use crate::settings::TabLight;
+        let settings = cx.try_global::<AppSettings>();
+        let lights_enabled = settings.is_none_or(|s| s.tab_lights_enabled);
+        let [running, approval, completed, failed, activity, info] =
+            TabLight::ALL.map(|kind| kind.color(settings, theme));
         // 外壳可以覆盖非活动页签描边；没覆盖时沿用主题边框的淡描边。
         let inactive_tab_border_color = self
             .inactive_tab_border_color
@@ -4906,13 +4905,14 @@ impl TabContainer {
                         let elapsed = status.and_then(TerminalStatus::elapsed);
                         let exit = status.and_then(|status| status.exit).filter(|_| !is_active);
                         let dot = match tab_attention.as_ref().map(|a| a.kind) {
-                            Some(TabAttentionKind::Approval) => Some((attention_approval_color, true)),
-                            Some(TabAttentionKind::Completed) => Some((attention_completed_color, false)),
-                            Some(TabAttentionKind::Info) => Some((attention_info_color, false)),
-                            None if elapsed.is_some() => Some((activity_color, true)),
-                            None if exit == Some(0) => Some((attention_completed_color, false)),
-                            None if exit.is_some() => Some((failure_color, false)),
-                            None => has_activity.then_some((activity_color, false)),
+                            _ if !lights_enabled => None,
+                            Some(TabAttentionKind::Approval) => Some((approval, false)),
+                            Some(TabAttentionKind::Completed) => Some((completed, false)),
+                            Some(TabAttentionKind::Info) => Some((info, false)),
+                            None if elapsed.is_some() => Some((running, true)),
+                            None if exit == Some(0) => Some((completed, false)),
+                            None if exit.is_some() => Some((failed, false)),
+                            None => has_activity.then_some((activity, false)),
                         };
                         let display_number =
                             tab_display_number(ActiveTabSlot::Regular(idx), pinned_tab_count);
@@ -4986,15 +4986,15 @@ impl TabContainer {
                             })
                             .when_some(dot, |el, (color, pulse)| {
                                 let indicator = div().absolute().top(px(5.0)).left(px(6.0))
-                                    .size(px(7.0)).rounded_full().bg(color);
+                                    .size(px(8.0)).rounded_full();
                                 if pulse {
-                                    el.child(indicator.with_animation(
+                                    el.child(indicator.bg(color).with_animation(
                                         SharedString::from(format!("tab-pulse-{tab_id}")),
-                                        Animation::new(std::time::Duration::from_millis(1600)).repeat(),
+                                        Animation::new(std::time::Duration::from_secs(3)).repeat(),
                                         |dot, delta| dot.opacity(0.7 + 0.3 * (delta * std::f32::consts::TAU).cos()),
                                     ))
                                 } else {
-                                    el.child(indicator)
+                                    el.child(indicator.bg(color))
                                 }
                             })
                             .map(|el| {

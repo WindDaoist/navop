@@ -656,7 +656,6 @@ impl TerminalView {
                             let entry = this.keychain_prompt.entries.get(index)?;
                             let entry_id = entry.id;
                             let selected = this.keychain_prompt.selected == Some(index);
-                            let username_hint = entry.username.clone().unwrap_or_default();
                             let view = view.clone();
                             Some(
                                 h_flex()
@@ -667,7 +666,7 @@ impl TerminalView {
                                     .px_2()
                                     .py_1()
                                     .rounded_sm()
-                                    .h(px(42.0))
+                                    .h(px(PICKER_ROW_HEIGHT))
                                     .flex_shrink_0()
                                     .when(selected, |row| row.bg(theme.primary.opacity(0.18)))
                                     .cursor_pointer()
@@ -681,25 +680,13 @@ impl TerminalView {
                                         });
                                     })
                                     .child(
-                                        v_flex()
+                                        div()
                                             .min_w_0()
                                             .flex_1()
-                                            .child(
-                                                div()
-                                                    .text_xs()
-                                                    .text_color(theme.foreground)
-                                                    .truncate()
-                                                    .child(entry.name.clone()),
-                                            )
-                                            .when(!username_hint.is_empty(), |this| {
-                                                this.child(
-                                                    div()
-                                                        .text_size(px(10.0))
-                                                        .text_color(theme.muted_foreground)
-                                                        .truncate()
-                                                        .child(username_hint),
-                                                )
-                                            }),
+                                            .text_xs()
+                                            .text_color(theme.foreground)
+                                            .truncate()
+                                            .child(entry.name.clone()),
                                     )
                                     .child(
                                         div()
@@ -791,6 +778,8 @@ impl TerminalView {
 
 use gpui::{Pixels, Point, Size};
 
+const PICKER_ROW_HEIGHT: f32 = 32.0;
+
 struct PickerLayout {
     left: Pixels,
     top: Pixels,
@@ -810,7 +799,7 @@ fn picker_layout(
     let left = caret.x.min(size.width - width).max(px(0.0));
     let above = caret.y - gap;
     let below = size.height - caret.y - line - gap;
-    let desired = px(42.0) * count.min(6) as f32;
+    let desired = px(PICKER_ROW_HEIGHT) * count.min(6) as f32;
     let list_height = desired.min(above.max(below) - header);
     if count == 0 || width <= px(0.0) || list_height < px(24.0) || caret.y >= size.height {
         return None;

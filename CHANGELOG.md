@@ -4,6 +4,34 @@ Navop user-facing release notes. Generate and review each bilingual version entr
 
 <!-- NAVOP_RELEASES -->
 
+## [personal-0.28.1-20261216.2] - 2026-12-16
+
+#### 更新内容
+
+基于 Navop v0.28.1 的个人修改版，适用于 Windows x64。下载 ZIP，解压后运行 `navop.exe`。本版为未签名的 Release 优化构建。
+
+- 在「设置 → 常规 → 外观」中开关标签提示灯，分别设置运行中、待审批、已完成、失败、后台输出和普通提醒的颜色，或恢复默认颜色。
+- 所有提示灯均为实心圆。运行中的蓝点每 3 秒呼吸一次，待审批的黄点常亮。
+
+#### 修复与优化
+
+- 钥匙串候选统一为单行，只显示条目名称。用户名仍用于匹配和填写。
+
+---
+
+#### What's New
+
+Unofficial optimized Release build for Windows x64 based on Navop v0.28.1. Extract the ZIP and run `navop.exe`. The binary is unsigned.
+
+- Under Settings → General → Appearance, toggle tab indicators, customize six status colors, or restore the defaults.
+- All indicators use solid dots. Running tasks pulse every three seconds. Pending approvals stay steadily lit.
+
+#### Fixes and Improvements
+
+- Keychain choices now show the entry name on one line. Usernames still work for matching and autofill.
+
+[Full changelog](https://github.com/WindDaoist/navop/compare/personal-0.28.1-20261216...personal-0.28.1-20261216.2)
+
 ## [personal-0.28.1-20261216] - 2026-12-16
 
 #### 更新内容
