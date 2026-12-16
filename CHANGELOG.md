@@ -4,6 +4,38 @@ Navop user-facing release notes. Generate and review each bilingual version entr
 
 <!-- NAVOP_RELEASES -->
 
+## [personal-0.28.1-20261216] - 2026-12-16
+
+#### 更新内容
+
+基于 Navop v0.28.1 的个人修改版，适用于 Windows x64。解压后运行 `navop.exe`。这是未签名的开发构建，仅在本页提供下载。
+
+- 钥匙串按用户名 Expect 匹配账号。需要手动选择时，浮窗跟随光标，使用 ↑↓ 选择、Enter 确认、Esc 关闭。
+- 运行中的标签页仅显示呼吸蓝点。
+
+#### 修复与优化
+
+- 优先处理 sudo 和 su 自动填写，避免重复发送。保留原有命令提示与历史导航方式。
+- 改进终端链接边界识别、WSL 启动及 Codex CLI 审批提醒。
+
+---
+
+#### What's New
+
+Unofficial Windows x64 development build based on Navop v0.28.1. Extract the ZIP and run `navop.exe`. This build is unsigned and distributed only on this page.
+
+- Keychain matches username Expect rules. When a choice is needed, use ↑↓, Enter or Esc in the picker beside the cursor.
+- Running tabs show a pulsing blue dot.
+
+#### Fixes and Improvements
+
+- Prioritize sudo and su autofill and preserve command suggestions and history navigation.
+- Improve terminal link detection, WSL startup and Codex CLI approval alerts.
+
+SHA-256 (`navop-0.28.1-personal-windows-x64.zip`)
+
+`cbe8080bcf8547c0be95761f2cffebea16dba8c768e0bec34a86068bdcba7b8b`
+
 ## [v0.28.1] - 2026-12-15
 
 #### 更新内容
